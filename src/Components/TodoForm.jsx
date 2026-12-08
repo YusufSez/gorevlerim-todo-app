@@ -1,31 +1,18 @@
-import { useId, useState, type FormEvent } from 'react'
-import type { Todo, TodoFormValues, TodoPriority } from '../Interfaces/Todo'
+import { useId, useState } from 'react'
 
-interface TodoFormProps {
-  initialValues?: Todo
-  submitLabel: string
-  onSubmit: (values: TodoFormValues) => void
-  onCancel?: () => void
-}
-
-const emptyValues: TodoFormValues = {
+const emptyValues = {
   title: '',
   description: '',
   priority: 'medium',
 }
 
-export function TodoForm({
-  initialValues,
-  submitLabel,
-  onSubmit,
-  onCancel,
-}: TodoFormProps) {
+export function TodoForm({ initialValues, submitLabel, onSubmit, onCancel }) {
   const titleId = useId()
   const descriptionId = useId()
   const priorityId = useId()
   const errorId = useId()
 
-  const [values, setValues] = useState<TodoFormValues>({
+  const [values, setValues] = useState({
     title: initialValues?.title ?? emptyValues.title,
     description: initialValues?.description ?? emptyValues.description,
     priority: initialValues?.priority ?? emptyValues.priority,
@@ -33,7 +20,7 @@ export function TodoForm({
   const [error, setError] = useState('')
   const [showError, setShowError] = useState(false)
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event) {
     event.preventDefault()
     const title = values.title.trim()
 
@@ -131,13 +118,11 @@ export function TodoForm({
           <span id={priorityId} className="sr-only">
             Öncelik seçimi
           </span>
-          {(
-            [
-              { value: 'low', label: 'Düşük' },
-              { value: 'medium', label: 'Orta' },
-              { value: 'high', label: 'Yüksek' },
-            ] as const
-          ).map((option) => (
+          {[
+            { value: 'low', label: 'Düşük' },
+            { value: 'medium', label: 'Orta' },
+            { value: 'high', label: 'Yüksek' },
+          ].map((option) => (
             <label
               key={option.value}
               className={`cursor-pointer rounded-lg border px-3 py-2 text-sm font-medium transition ${
@@ -154,7 +139,7 @@ export function TodoForm({
                 onChange={() =>
                   setValues((prev) => ({
                     ...prev,
-                    priority: option.value as TodoPriority,
+                    priority: option.value,
                   }))
                 }
                 className="sr-only"

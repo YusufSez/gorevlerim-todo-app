@@ -1,25 +1,16 @@
-import type { Todo } from '../Interfaces/Todo'
-
-interface TodoItemProps {
-  todo: Todo
-  onToggle: (id: string) => void
-  onEdit: (todo: Todo) => void
-  onDelete: (id: string) => void
-}
-
-const priorityLabel: Record<Todo['priority'], string> = {
+const priorityLabel = {
   low: 'Düşük',
   medium: 'Orta',
   high: 'Yüksek',
 }
 
-const priorityClass: Record<Todo['priority'], string> = {
+const priorityClass = {
   low: 'bg-slate-100 text-slate-700',
   medium: 'bg-amber-100 text-amber-900',
   high: 'bg-rose-100 text-rose-800',
 }
 
-export function TodoItem({ todo, onToggle, onEdit, onDelete }: TodoItemProps) {
+export function TodoItem({ todo, onToggle, onEdit, onDelete }) {
   const titleId = `todo-title-${todo.id}`
 
   return (

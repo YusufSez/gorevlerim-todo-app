@@ -1,33 +1,32 @@
 import { useEffect, useState } from 'react'
-import type { Todo, TodoFormValues } from '../Interfaces/Todo'
 
 const STORAGE_KEY = 'gorevlerim-todos'
 
-function loadTodos(): Todo[] {
+function loadTodos() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return []
-    const parsed = JSON.parse(raw) as Todo[]
+    const parsed = JSON.parse(raw)
     return Array.isArray(parsed) ? parsed : []
   } catch {
     return []
   }
 }
 
-function createId(): string {
+function createId() {
   return crypto.randomUUID()
 }
 
 export function useTodos() {
-  const [todos, setTodos] = useState<Todo[]>(() => loadTodos())
+  const [todos, setTodos] = useState(() => loadTodos())
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
   }, [todos])
 
-  function addTodo(values: TodoFormValues): void {
+  function addTodo(values) {
     const now = new Date().toISOString()
-    const todo: Todo = {
+    const todo = {
       id: createId(),
       title: values.title.trim(),
       description: values.description.trim(),
@@ -39,7 +38,7 @@ export function useTodos() {
     setTodos((prev) => [todo, ...prev])
   }
 
-  function updateTodo(id: string, values: TodoFormValues): void {
+  function updateTodo(id, values) {
     setTodos((prev) =>
       prev.map((todo) =>
         todo.id === id
@@ -55,7 +54,7 @@ export function useTodos() {
     )
   }
 
-  function toggleTodo(id: string): void {
+  function toggleTodo(id) {
     setTodos((prev) =>
       prev.map((todo) =>
         todo.id === id
@@ -69,11 +68,11 @@ export function useTodos() {
     )
   }
 
-  function deleteTodo(id: string): void {
+  function deleteTodo(id) {
     setTodos((prev) => prev.filter((todo) => todo.id !== id))
   }
 
-  function clearCompleted(): void {
+  function clearCompleted() {
     setTodos((prev) => prev.filter((todo) => !todo.completed))
   }
 

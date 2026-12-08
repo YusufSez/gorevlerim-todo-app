@@ -10,7 +10,7 @@ export function AboutPage() {
 
       <ul className="list-disc space-y-2 pl-5 text-slate-700">
         <li>
-          <strong>Çerçeve:</strong> React + Vite + TypeScript
+          <strong>Çerçeve:</strong> ReactJS + Vite (JavaScript)
         </li>
         <li>
           <strong>Stil:</strong> Tailwind CSS

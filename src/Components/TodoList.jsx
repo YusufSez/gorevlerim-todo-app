@@ -1,14 +1,6 @@
-import type { Todo } from '../Interfaces/Todo'
 import { TodoItem } from './TodoItem'
 
-interface TodoListProps {
-  todos: Todo[]
-  onToggle: (id: string) => void
-  onEdit: (todo: Todo) => void
-  onDelete: (id: string) => void
-}
-
-export function TodoList({ todos, onToggle, onEdit, onDelete }: TodoListProps) {
+export function TodoList({ todos, onToggle, onEdit, onDelete }) {
   if (todos.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-teal-900/20 bg-white/60 px-6 py-12 text-center">

@@ -2,15 +2,12 @@ import { useMemo, useState } from 'react'
 import { TodoForm } from '../Components/TodoForm'
 import { TodoList } from '../Components/TodoList'
 import { useTodos } from '../hooks/useTodos'
-import type { Todo } from '../Interfaces/Todo'
-
-type Filter = 'all' | 'active' | 'completed'
 
 export function HomePage() {
   const { todos, addTodo, updateTodo, toggleTodo, deleteTodo, clearCompleted } =
     useTodos()
-  const [editingTodo, setEditingTodo] = useState<Todo | null>(null)
-  const [filter, setFilter] = useState<Filter>('all')
+  const [editingTodo, setEditingTodo] = useState(null)
+  const [filter, setFilter] = useState('all')
 
   const filteredTodos = useMemo(() => {
     if (filter === 'active') return todos.filter((todo) => !todo.completed)
@@ -31,7 +28,7 @@ export function HomePage() {
     <div className="space-y-6">
       <section className="animate-rise">
         <p className="text-sm font-medium uppercase tracking-[0.16em] text-teal-800/70">
-          React · LocalStorage · CRUD
+          ReactJS · LocalStorage · CRUD
         </p>
         <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
           Günlük görevlerini yönet
@@ -61,13 +58,11 @@ export function HomePage() {
       <section aria-label="Görev listesi ve filtreler" className="space-y-4 animate-rise delay-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filtreler">
-            {(
-              [
-                { id: 'all', label: `Tümü (${stats.total})` },
-                { id: 'active', label: `Aktif (${stats.active})` },
-                { id: 'completed', label: `Tamamlanan (${stats.completed})` },
-              ] as const
-            ).map((item) => (
+            {[
+              { id: 'all', label: `Tümü (${stats.total})` },
+              { id: 'active', label: `Aktif (${stats.active})` },
+              { id: 'completed', label: `Tamamlanan (${stats.completed})` },
+            ].map((item) => (
               <button
                 key={item.id}
                 type="button"
